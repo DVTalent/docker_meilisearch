@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.7
+    container_name: meili
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_MASTER_KEY: 7d9f3a99bda56ec10d9f57a39f62fd2cbb68dc0e7ccad1a679cfaadfb24844be
+    volumes:
+      - ./meili_data:/meili_data
+    restart: unless-stopped
